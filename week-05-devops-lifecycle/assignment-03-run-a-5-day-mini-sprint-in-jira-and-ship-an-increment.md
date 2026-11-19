@@ -103,19 +103,19 @@ Improve the footer's spacing, contrast, and readability, then validate it at bot
 
 #### Screenshot 11 — Desktop EC2 view showing the polished footer
 
-Add your screenshot here.
+![](screenshots/Assign%203/11.png)
 
 ---
 
 #### Screenshot 12 — Mobile responsive view showing the footer remains readable
 
-Add your screenshot here.
+![](screenshots/Assign%203/12.png)
 
 ---
 
 #### Screenshot 13 — Jira Story comment showing the Day 3 Daily Scrum update
 
-Add your screenshot here.
+![](screenshots/Assign%203/13.png)
 
 ---
 
@@ -129,7 +129,7 @@ Replace the existing homepage tagline with the required DMI Website call-to-acti
 
 #### Screenshot 14 — EC2 browser view showing "Start your DevOps Journey here" and the clickable "Visit the DMI Website" link
 
-Add your screenshot here.
+![](screenshots/Assign%203/14.png)
 
 ---
 
@@ -143,27 +143,29 @@ Record a two-to-three-minute demo video of the shipped footer, add a retrospecti
 
 #### Screenshot 15 — Burndown Chart for Sprint 1
 
-Add your screenshot here.
+![](screenshots/Assign%203/15.png)
 
 ---
 
 #### Screenshot 16 — Jira retrospective comment
 
-Add your screenshot here.
+![](screenshots/Assign%203/16.png)
 
 ---
 
 #### Screenshot 17 — Final EC2 browser view showing the complete footer requirement
 
-Add your screenshot here.
+![](screenshots/Assign%203/17.png)
 
 ---
 
 #### Demo Video URL
 
-Paste your unlisted YouTube or accessible Google Drive demo-video link here:
+Local video: [Assignment 3 live-Jira demo video](assignment-03-demo.mp4)
 
-`Add your URL here`
+Upload this file to YouTube as unlisted or Google Drive as accessible, then replace the local link with the public/unlisted sharing URL here:
+
+https://youtu.be/GJwi-VzESQU
 
 ---
 
@@ -179,13 +181,13 @@ Publish a LinkedIn post about your five-day mini-Sprint, including your GitHub r
 
 Paste your LinkedIn post URL here:
 
-`Add your URL here`
+![](screenshots/Assign%203/17.png)
 
 ---
 
 #### LinkedIn Screenshot 1 — Published LinkedIn post showing the post content and at least one required link or proof image
 
-Add your screenshot here.
+![](linkedin-3.png)
 
 ---
 
