@@ -4,83 +4,202 @@ Part of the DevOps Micro Internship (DMI) Cohort 3 with Agentic AI
 
 ---
 
-## Purpose
+## Purpose and Current Status
 
-In this assignment, you will deploy the Mini Finance static HTML website on an AWS EC2 Linux virtual machine. You will launch the server, configure network access, connect through SSH, install a web server, deploy the GitHub source files, and confirm the website is reachable through the EC2 public IP.
+This assignment deploys the Mini Finance static website to Ubuntu on Amazon EC2 with Nginx. The application source has been cloned locally for preparation, but no EC2 instance has been launched and no AWS deployment has been performed. On December 15, 2026, AWS CLI account information reported the account state as **ACTIVE**, but `ec2 describe-instances` returned `OptInRequired`, meaning EC2 is not currently available to this account. The selected Singapore region (`ap-southeast-1`) is enabled by default, so this is not a regional opt-in issue. Cost Explorer returned `SubscriptionRequiredException`, so billing could not be checked through the CLI. AWS's [service access troubleshooting guidance](https://repost.aws/knowledge-center/error-access-service) directs root users to update the account subscription; if account signup is incomplete, payment verification or a support-plan choice may also be required. No instances or other EC2 resources were created.
 
----
+The existing AWS console has a Free Tier dashboard, but it currently shows **0 service offers in use**. A separate AWS signup page states that this account is not eligible for the new-account Free plan and that selecting **Confirm** accepts a paid, pay-as-you-go plan. I did not confirm that plan or launch resources because I do not want unexpected charges. EC2 compute, EBS storage, public IPv4, and data transfer may incur charges; Free Tier alerts are not a spending cap.
 
-# Task 1 — Launch and Secure an EC2 Linux Instance
+## Local Preparation
 
-## Goal
-
-Launch an Amazon Linux 2 or Ubuntu EC2 instance in a public subnet, and configure its security group to allow SSH (22) and HTTP (80).
-
-> No screenshot required for this task. Completion is verified through Task 4.
-
----
-
-# Task 2 — Connect via SSH and Install a Web Server
-
-## Goal
-
-Connect to the instance using SSH and install Nginx or Apache.
-
-> No screenshot required for this task. Completion is verified through Task 4.
+- The application repository was cloned from `https://github.com/pravinmishraaws/mini_finance.git` to `D:\DMI\mini_finance`.
+- I verified that `index.html`, CSS, JavaScript, and image assets are present. The source was inspected but not run or deployed.
+- The repository describes Mini Finance as a static HTML/CSS/JavaScript demo with no backend or database.
+- Before making the site public, review the demo account balances, profile details, and transactions to ensure they are fictional or replaced with non-sensitive sample data. Do not publish real financial or personal information.
+- For a future deployment, copy only required website files (HTML, CSS, JavaScript, fonts, and images) to the web root; do not expose `.git`, repository metadata, private keys, or unrelated files.
 
 ---
 
-# Task 3 — Clone and Deploy the Mini Finance Site
+## Task 1 — Launch an Ubuntu EC2 Instance
 
-## Goal
+### Goal
 
-Clone the Mini Finance repository (`https://github.com/pravinmishraaws/mini_finance.git`) and copy the site files to the web server's root directory.
+Launch an Ubuntu VM in a public subnet with a public IPv4 address.
 
-> No screenshot required for this task. Completion is verified through Task 4.
+### Result
 
----
-
-# Task 4 — Start the Web Server and Verify the Website
-
-## Goal
-
-Start the web server and confirm the Mini Finance website is accessible through the EC2 public IP.
+Not completed. AWS returned `OptInRequired` to a read-only EC2 request, so the service is not available to this account yet. No instance was launched, no key pair was created or downloaded, and no public IP exists for this assignment. The AWS billing plan could not be verified because Cost Explorer returned `SubscriptionRequiredException`; no EC2 resources were created.
 
 ### Evidence
 
-### Screenshots Required
-
-Take one screenshot showing the Mini Finance website running in the browser.
-
-Add your screenshot here.
+**Screenshot 1 — Running instance, passed status checks, and public IPv4:** Not available; no instance was launched.
 
 ---
 
-#### Public IP URL
+## Task 2 — Configure the Security Group
 
-Paste the public IP address of your EC2 instance here (e.g. `http://3.91.105.10`):
+### Goal
 
-`Add your URL here`
+Allow SSH only from my current IP address and public HTTP traffic to the website.
+
+### Intended rules (not applied)
+
+| Protocol | Port | Source | Purpose |
+|---|---:|---|---|
+| TCP | 22 | My IP only | SSH administration |
+| TCP | 80 | `0.0.0.0/0` | Public HTTP website access |
+
+### Result
+
+Not completed. No security group or inbound rules were created or changed.
+
+### Evidence
+
+**Screenshot 2 — Inbound rules showing SSH restricted to My IP and HTTP open to IPv4:** Not available; no security group was configured.
 
 ---
 
-# Submission Instructions
+## Task 3 — Connect Using SSH
 
-- Add the required screenshot in your submission
-- Include the EC2 Public IP URL
-- Do not expose private keys, passwords, or account IDs
+### Goal
+
+Connect to the Ubuntu instance using the key pair and its public IP.
+
+### Result
+
+Not completed. There is no instance or public IP to connect to. No private key was created, downloaded, or shared.
+
+### Evidence
+
+**Screenshot 3 — Successful SSH session with the Ubuntu prompt:** Not available; no SSH session was made.
 
 ---
 
-# Completion Checklist
+## Task 4 — Install Nginx and Git
 
-- [ ] EC2 instance launched in a public subnet with SSH (22) and HTTP (80) allowed
+### Goal
+
+Install Nginx and Git on the Ubuntu instance, enable Nginx at boot, and verify a local HTTP response.
+
+### Result
+
+Not completed. No packages were installed and no instance services were changed.
+
+For an approved lab instance, follow the assignment commands and verify the service, versions, and `curl -I http://localhost` result before proceeding.
+
+### Evidence
+
+**Screenshot 4 — Nginx active/enabled, versions, and local HTTP response:** Not available; no instance was configured.
+
+---
+
+## Task 5 — Clone the Mini Finance Website
+
+### Goal
+
+Clone the application on the EC2 instance and inspect its website files.
+
+### Result
+
+The source repository is cloned locally at `D:\DMI\mini_finance` as preparation. This does not complete the EC2 task: the repository has not been cloned to an instance because none was launched.
+
+### Evidence
+
+**Screenshot 5 — Clone and file listing on EC2:** Not available; local preparation is not EC2 evidence.
+
+---
+
+## Task 6 — Copy Website Files to the Nginx Web Root
+
+### Goal
+
+Deploy only the website assets to `/var/www/html/`.
+
+### Result
+
+Not completed. Nothing was copied to an EC2 web root. The assignment's sample `sudo rm -rf /var/www/html/*` is destructive; use it only on a fresh, verified assignment instance after confirming the path and preserving any content that must remain. Do not run it against an existing server.
+
+### Evidence
+
+**Screenshot 6 — Deployed files, ownership, and permissions in `/var/www/html/`:** Not available; no instance was configured.
+
+---
+
+## Task 7 — Verify Nginx and the Hosted Website
+
+### Goal
+
+Verify Nginx locally and open the Mini Finance site using the EC2 public IP.
+
+### Result
+
+Not completed. Nginx has not been configured, and no public IP or website URL is available.
+
+**Public IP URL:** Not available; no EC2 instance was launched.
+
+### Evidence
+
+**Screenshot 7 — Live Mini Finance website with the EC2 public IP in the browser:** Not available; no website was deployed.
+
+---
+
+## Industry Insight
+
+An EC2 website needs more than a running web server: the subnet route, public IPv4 address, security-group rules, Nginx document root, and correct website files must all work together. Limiting SSH to My IP reduces exposure, while HTTP must be public for visitors to reach the site. A local `curl` test helps separate Nginx configuration problems from network-access problems. A public server can incur ongoing costs and should be stopped or removed when no longer needed, while remembering that attached storage or public IPv4 resources may still have charges.
+
+## LinkedIn Requirement
+
+No EC2 deployment has been completed, so I have not published a post claiming that Mini Finance is live. This is a draft for after an approved deployment; replace the placeholders with verified facts before publishing:
+
+> I deployed the Mini Finance static website on an Ubuntu EC2 instance using Nginx as part of my DMI AWS assignment.
+>
+> I configured SSH access from my IP, allowed HTTP for the website, installed and verified Nginx, and deployed the static site files. I learned how the instance, network rules, SSH, and web-server document root work together.
+>
+> One challenge I actually encountered was [describe the real issue and how it was resolved].
+>
+> Live website: http://[verified-EC2-public-IP]
+>
+> P.S. This post is part of the DevOps Micro Internship (DMI) — Campus — by Pravin Mishra. My graded progress is public: https://dmi.pravinmishra.com/s/HastiKabiri.html
+>
+> https://dmi.pravinmishra.com/?utm_source=student&utm_medium=ps-linkedin&utm_campaign=campus
+>
+> #DMIByPravinMishra #AWS #DevOps #CloudComputing
+
+Publish only after the actual site works. Include a genuine screenshot of the live website and tag [Pravin Mishra](https://www.linkedin.com/in/pravin-mishra-aws-trainer/) and [Anjana Muthunayake](https://www.linkedin.com/in/anjana-muthunayake/).
+
+---
+
+## Submission Evidence
+
+| Requirement | Status |
+|---|---|
+| Screenshot 1 — Running EC2 instance | Pending; no instance |
+| Screenshot 2 — Security-group inbound rules | Pending; no rules configured |
+| Screenshot 3 — Successful SSH connection | Pending; no instance |
+| Screenshot 4 — Nginx and Git verification | Pending; not installed on EC2 |
+| Screenshot 5 — Repository files on EC2 | Pending; source is cloned locally only |
+| Screenshot 6 — Files in `/var/www/html/` | Pending; no instance |
+| Screenshot 7 — Live website at public IP | Pending; no public IP or website |
+| Public IP URL | Not available |
+| LinkedIn post | Draft only; not published |
+
+## Completion Checklist
+
+- [ ] Ubuntu EC2 instance launched with public IP and passed status checks
+- [ ] Security group allows SSH on port 22 from My IP only
+- [ ] Security group allows HTTP on port 80 from `0.0.0.0/0`
 - [ ] Connected to the instance via SSH
-- [ ] Web server (Nginx or Apache) installed
-- [ ] Mini Finance repository cloned and files copied to the web server root
-- [ ] Web server started and website verified in the browser (Screenshot 1)
-- [ ] EC2 Public IP URL included
-- [ ] No sensitive data exposed
+- [ ] Nginx and Git installed and verified on EC2
+- [✅] Mini Finance repository cloned locally for preparation
+- [✅] Checked AWS account and EC2 service access; account reports ACTIVE, but EC2 returns `OptInRequired` and Cost Explorer is not subscribed (December 15, 2026)
+- [ ] Mini Finance repository cloned on EC2
+- [ ] Website assets copied to `/var/www/html/`
+- [ ] Nginx configuration and service verified on EC2
+- [ ] Mini Finance confirmed live at the EC2 public IP
+- [ ] Screenshots 1–7 captured from the real AWS instance and website
+- [ ] Public IP URL included
+- [ ] LinkedIn post published after verified deployment
+- [✅] No EC2 resources were launched as part of this work; no paid-plan confirmation was accepted
 
 ---
 
