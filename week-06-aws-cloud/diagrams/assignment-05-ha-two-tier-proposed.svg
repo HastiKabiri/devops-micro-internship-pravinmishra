@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-labelledby="title description">
+  <title id="title">Proposed AWS highly available two-tier architecture</title>
+  <desc id="description">Planned VPC with a public load balancer and web Auto Scaling Group across two availability zones, plus private Multi-AZ RDS. This diagram is a design only and does not represent deployed resources.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #102033; }
+      .title { font-size: 24px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #8a2c0d; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 700; }
+      .small { font-size: 12px; }
+      .outer { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .az { fill: #fff; stroke: #94a3b8; stroke-dasharray: 6 4; }
+      .public { fill: #e0f2fe; stroke: #0284c7; }
+      .private { fill: #dcfce7; stroke: #16a34a; }
+      .service { fill: #fff; stroke: #475569; stroke-width: 1.5; }
+      .flow { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .hint { fill: #fff7ed; stroke: #f97316; }
+    </style>
+  </defs>
+  <rect width="1100" height="620" fill="#eef2f7"/>
+  <text class="title" x="34" y="42">HA two-tier AWS design</text>
+  <text class="subtitle" x="34" y="68">PROPOSED DESIGN ONLY — no AWS resources have been deployed</text>
+  <rect class="outer" x="28" y="92" width="1044" height="490" rx="18"/>
+  <text class="label" x="48" y="121">VPC 10.0.0.0/16</text>
+  <rect class="service" x="70" y="150" width="150" height="60" rx="9"/>
+  <text class="label" x="145" y="175" text-anchor="middle">Internet Gateway</text>
+  <text class="small" x="145" y="196" text-anchor="middle">public route table</text>
+  <rect class="service" x="270" y="150" width="200" height="60" rx="9"/>
+  <text class="label" x="370" y="176" text-anchor="middle">Application Load Balancer</text>
+  <text class="small" x="370" y="196" text-anchor="middle">HTTP :80, public subnets</text>
+  <path class="flow" d="M220 180 H265"/>
+  <path class="flow" d="M470 180 H525 V270 H570"/>
+  <path class="flow" d="M470 180 H525 V420 H570"/>
+
+  <rect class="az" x="545" y="145" width="245" height="405" rx="12"/>
+  <text class="label" x="667" y="171" text-anchor="middle">Availability Zone A</text>
+  <rect class="az" x="810" y="145" width="245" height="405" rx="12"/>
+  <text class="label" x="932" y="171" text-anchor="middle">Availability Zone B</text>
+
+  <rect class="public" x="565" y="195" width="205" height="135" rx="10"/>
+  <text class="label" x="667" y="219" text-anchor="middle">Public subnet</text>
+  <text class="small" x="667" y="239" text-anchor="middle">10.0.1.0/24</text>
+  <rect class="service" x="585" y="252" width="165" height="57" rx="8"/>
+  <text class="label" x="667" y="276" text-anchor="middle">ASG web instance</text>
+  <text class="small" x="667" y="296" text-anchor="middle">min 2 / desired 2 / max 4</text>
+
+  <rect class="public" x="830" y="195" width="205" height="135" rx="10"/>
+  <text class="label" x="932" y="219" text-anchor="middle">Public subnet</text>
+  <text class="small" x="932" y="239" text-anchor="middle">10.0.2.0/24</text>
+  <rect class="service" x="850" y="252" width="165" height="57" rx="8"/>
+  <text class="label" x="932" y="276" text-anchor="middle">ASG web instance</text>
+  <text class="small" x="932" y="296" text-anchor="middle">ALB target group</text>
+
+  <path class="flow" d="M750 280 H845"/>
+  <path class="flow" d="M667 310 V393 H790"/>
+  <path class="flow" d="M932 310 V393 H790"/>
+  <rect class="private" x="565" y="355" width="205" height="135" rx="10"/>
+  <text class="label" x="667" y="381" text-anchor="middle">Private DB subnet A</text>
+  <text class="small" x="667" y="402" text-anchor="middle">10.0.11.0/24</text>
+  <rect class="service" x="585" y="420" width="165" height="48" rx="8"/>
+  <text class="label" x="667" y="449" text-anchor="middle">RDS primary</text>
+  <rect class="private" x="830" y="355" width="205" height="135" rx="10"/>
+  <text class="label" x="932" y="381" text-anchor="middle">Private DB subnet B</text>
+  <text class="small" x="932" y="402" text-anchor="middle">10.0.12.0/24</text>
+  <rect class="service" x="850" y="420" width="165" height="48" rx="8"/>
+  <text class="label" x="932" y="449" text-anchor="middle">Multi-AZ standby</text>
+  <path class="flow" d="M750 444 H845"/>
+
+  <rect class="hint" x="50" y="510" width="460" height="50" rx="8"/>
+  <text class="small" x="66" y="532">Assignment calls for one NAT Gateway. A single NAT is an AZ dependency;</text>
+  <text class="small" x="66" y="550">per-AZ NAT gateways improve egress availability but add cost.</text>
+</svg>

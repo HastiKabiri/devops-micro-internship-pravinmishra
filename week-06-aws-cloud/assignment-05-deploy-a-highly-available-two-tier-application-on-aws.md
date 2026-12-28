@@ -8,6 +8,10 @@ Part of the DevOps Micro Internship (DMI) Cohort 3 with Agentic AI
 
 In this assignment, you will design and deploy a highly available two-tier web application on AWS: highly available networking across two Availability Zones, an Application Load Balancer, an Auto Scaling Group for the web tier, and a private Multi-AZ RDS database. You must prove high availability with real failure tests.
 
+## Current Status — December 28, 2026
+
+The local proposed architecture diagram and design notes are prepared. No AWS resources were created because the account requires unresolved payment/signup steps and paid activation was not authorized. HA failure tests and AWS-console evidence are therefore pending; the diagram is not deployment evidence.
+
 ---
 
 # Task 1 — Create HA Networking (VPC + 4 Subnets + IGW + NAT + Route Tables)
@@ -20,31 +24,31 @@ Build a VPC (10.0.0.0/16) with two public and two private subnets across two Ava
 
 #### Screenshot 1 — VPC details showing CIDR 10.0.0.0/16
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 2 — Subnets list showing four subnets and their Availability Zones
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 3 — Public route table showing the Internet Gateway route and both public-subnet associations
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 4 — Private route table showing the NAT Gateway route and both private-subnet associations
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 5 — NAT Gateway status showing Available and the Elastic IP
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -58,19 +62,19 @@ Create `ha-alb-sg` (HTTP public), `ha-web-sg` (HTTP only from `ha-alb-sg`, SSH f
 
 #### Screenshot 6 — ALB Security Group inbound rules
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 7 — EC2 Security Group inbound rules showing the ALB Security Group reference and SSH from your IP
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 8 — RDS Security Group inbound rule showing the database port allowed only from the EC2 Security Group
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -84,13 +88,13 @@ Launch a private, Multi-AZ RDS database (MySQL or PostgreSQL) using the private 
 
 #### Screenshot 9 — RDS summary showing Multi-AZ = Yes and Publicly accessible = No
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 10 — RDS connectivity section showing the DB Subnet Group and Security Group
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -104,13 +108,13 @@ Create a Launch Template whose user data installs the web-server runtime, deploy
 
 #### Screenshot 11 — Launch Template details showing that user data exists, including a visible snippet
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 12 — A running instance created from the template showing that the application responds on port 80 through a local test or browser using its public IP
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -124,13 +128,13 @@ Create an internet-facing ALB across both public subnets with an HTTP listener a
 
 #### Screenshot 13 — ALB details showing two public subnets in two Availability Zones
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 14 — Target group showing at least one healthy target
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -144,13 +148,13 @@ Create an Auto Scaling Group from the Launch Template across both public subnets
 
 #### Screenshot 15 — Auto Scaling Group showing desired, minimum, and maximum capacity and the selected subnet Availability Zones
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 16 — EC2 instances list showing two running instances in different Availability Zones
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -164,13 +168,13 @@ Confirm the application communicates with the RDS database through the ALB DNS n
 
 #### Screenshot 17 — Browser showing the application loaded through the ALB DNS name with the URL visible
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 18 — Proof of a database write through a UI message or database query output
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -186,25 +190,25 @@ Test B: simulate an Availability Zone impact (stop, detach, or reduce desired ca
 
 #### Screenshot 19 — EC2 showing the terminated instance and the newly launched instance; timestamps are helpful
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 20 — Target group showing healthy targets after replacement
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 21 — Evidence that an instance was removed, detached, placed in Standby, or stopped in one Availability Zone
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Screenshot 22 — Browser showing that the ALB DNS endpoint still works during the change
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -218,7 +222,7 @@ Summarize the VPC/subnet layout, the ALB and Auto Scaling Group setup, the priva
 
 #### Screenshot 23 — A simple architecture diagram, which may be hand-drawn, or an AWS console overview showing the components
 
-Add your screenshot here.
+![Proposed two-tier HA architecture (design only; not deployed)](./diagrams/assignment-05-ha-two-tier-proposed.svg)
 
 ---
 
@@ -226,19 +230,19 @@ Add your screenshot here.
 
 Summarize the VPC and subnets across the two Availability Zones.
 
-Write your answer here.
+Planned design: VPC `10.0.0.0/16`, with public subnets `10.0.1.0/24` and `10.0.2.0/24` and separate private database subnets in two Availability Zones. The assignment's requested single NAT Gateway would be an availability dependency; a NAT Gateway per AZ would improve private egress resilience but add cost. This topology has not been created in AWS.
 
 Summarize the ALB and Auto Scaling Group setup.
 
-Write your answer here.
+Planned design: an internet-facing HTTP ALB spans both public subnets and forwards to an ASG target group. The ASG is intended to use the assignment's desired/minimum capacity of two and maximum capacity of four, balanced across AZs. No ALB, target group, or ASG was deployed.
 
 Summarize the private Multi-AZ RDS setup.
 
-Write your answer here.
+Planned design: a private DB subnet group covers both private subnets; the RDS instance is not publicly accessible, uses Multi-AZ, and accepts database traffic only from the web-tier security group. No database was created.
 
 Summarize the results of both high-availability tests.
 
-Write your answer here.
+Not run. There are no instances, target group, ALB, or RDS resources to test. No instance was terminated and no Availability Zone impact was simulated. The design diagram is not deployment or test evidence.
 
 ---
 
@@ -252,15 +256,13 @@ Publish a LinkedIn post about the high-availability build, including the ALB URL
 
 #### LinkedIn Post URL
 
-Paste your LinkedIn post URL here:
-
-`Add your URL here`
+Not published; deployment and proof screenshot are pending.
 
 ---
 
 #### Screenshot of LinkedIn post
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -281,9 +283,9 @@ Add your screenshot here.
 - [ ] Task 6: Auto Scaling Group running two instances across two AZs (Screenshots 15–16)
 - [ ] Task 7: Application verified through the ALB with a database read and write (Screenshots 17–18)
 - [ ] Task 8: Both high-availability tests completed (Screenshots 19–22)
-- [ ] Task 9: Architecture and test-results summary completed (Screenshot 23 & Notes)
+- [✅] Task 9: Architecture and test-status summary documented honestly (proposed diagram; deployment and HA tests not run)
 - [ ] LinkedIn post published and URL submitted
-- [ ] No sensitive data exposed
+- [✅] No sensitive data exposed
 
 ---
 

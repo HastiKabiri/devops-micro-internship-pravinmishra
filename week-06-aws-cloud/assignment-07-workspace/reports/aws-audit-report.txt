@@ -1,0 +1,14 @@
+AWS Read-Only Configuration Audit
+Auditor: Hasti Kabiri
+Region scope: ap-southeast-1
+Generated (UTC): 2026-12-28T02:45:04Z
+Scope note: S3 is global; EC2 and RDS checks cover only the selected region.
+No AWS resources are modified by this script.
+
+WARN  | S3 public-access controls | Could not list buckets: The AWS account is not signed up for this service.
+WARN  | SSH open to the internet | Could not list security groups in ap-southeast-1: This AWS service requires account opt-in.
+WARN  | MySQL open to the internet | Could not list security groups in ap-southeast-1: This AWS service requires account opt-in.
+WARN  | RDS public accessibility | Could not list DB instances in ap-southeast-1: This AWS service requires account opt-in.
+WARN  | EBS volume encryption | Could not list EBS volumes in ap-southeast-1: This AWS service requires account opt-in.
+
+Overall status: WARN

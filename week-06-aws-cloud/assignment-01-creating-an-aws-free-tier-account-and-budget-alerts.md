@@ -87,7 +87,7 @@ Screenshot : ![](./screenshots/linkedin.png)
 
 - [✅] AWS account creation and console access are documented in [Week 3 Assignment 1](../week-03-linux-and-bash-for-devops/assignment-01-aws-free-tier-account-setup.md)
 - [✅] Confirmed the Basic Support Plan (Free) is selected
-- [✅] Phone and identity verification verified for this account
+- [ ] Phone and identity verification status confirmed; the account setup note below says these items remain unverified
 - **Account setup note (December 15, 2026):** The AWS registration page says the account setup may be incomplete or the account may currently be on the Free account plan; it does not identify which applies. The Customer verification page says no customer verification action is required for this account, but that is not proof of signup phone or identity verification. These checklist items remain unverified. No upgrade or paid plan was selected.
 - [✅] Logged in to the AWS Management Console for this assignment
 - [✅] Opened the Billing Dashboard and visited the AWS Free Tier page

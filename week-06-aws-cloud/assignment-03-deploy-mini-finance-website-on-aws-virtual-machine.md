@@ -13,10 +13,18 @@ The existing AWS console has a Free Tier dashboard, but it currently shows **0 s
 ## Local Preparation
 
 - The application repository was cloned from `https://github.com/pravinmishraaws/mini_finance.git` to `D:\DMI\mini_finance`.
-- I verified that `index.html`, CSS, JavaScript, and image assets are present. The source was inspected but not run or deployed.
+- I verified that `index.html`, CSS, JavaScript, and image assets are present and opened the static dashboard locally.
 - The repository describes Mini Finance as a static HTML/CSS/JavaScript demo with no backend or database.
 - Before making the site public, review the demo account balances, profile details, and transactions to ensure they are fictional or replaced with non-sensitive sample data. Do not publish real financial or personal information.
 - For a future deployment, copy only required website files (HTML, CSS, JavaScript, fonts, and images) to the web root; do not expose `.git`, repository metadata, private keys, or unrelated files.
+
+### Local Preview Evidence (Not EC2 Evidence)
+
+![Mini Finance local desktop preview](./screenshots/mini-finance-local-preview.png)
+
+![Mini Finance local mobile preview](./screenshots/mini-finance-local-mobile-preview.png)
+
+These are local browser previews only. They do not prove an EC2, Nginx, or public-IP deployment.
 
 ---
 
@@ -180,6 +188,7 @@ Publish only after the actual site works. Include a genuine screenshot of the li
 | Screenshot 5 — Repository files on EC2 | Pending; source is cloned locally only |
 | Screenshot 6 — Files in `/var/www/html/` | Pending; no instance |
 | Screenshot 7 — Live website at public IP | Pending; no public IP or website |
+| Local desktop/mobile website previews | [Desktop](./screenshots/mini-finance-local-preview.png) and [mobile](./screenshots/mini-finance-local-mobile-preview.png); not EC2 evidence |
 | Public IP URL | Not available |
 | LinkedIn post | Draft only; not published |
 

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Proposed Book Review three-tier AWS architecture</title>
+  <desc id="description">Planned six-subnet VPC design with public ALB and Nginx web tier, private internal ALB and Node app tier, and private Multi-AZ MySQL with read replica. This is a design only and no resources are deployed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: Segoe UI, Arial, sans-serif; fill: #102033; }
+      .title { font-size: 24px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #8a2c0d; font-weight: 700; }
+      .label { font-size: 14px; font-weight: 700; }
+      .small { font-size: 12px; }
+      .outer { fill: #f8fafc; stroke: #334155; stroke-width: 2; }
+      .az { fill: #fff; stroke: #94a3b8; stroke-dasharray: 6 4; }
+      .public { fill: #e0f2fe; stroke: #0284c7; }
+      .app { fill: #f3e8ff; stroke: #9333ea; }
+      .database { fill: #dcfce7; stroke: #16a34a; }
+      .service { fill: #fff; stroke: #475569; stroke-width: 1.5; }
+      .flow { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="#eef2f7"/>
+  <text class="title" x="34" y="42">Book Review three-tier AWS design</text>
+  <text class="subtitle" x="34" y="68">PROPOSED DESIGN ONLY — no AWS resources have been deployed</text>
+  <rect class="outer" x="25" y="92" width="1150" height="580" rx="18"/>
+  <text class="label" x="45" y="120">VPC 10.0.0.0/16 · private App and Database tiers · security groups allow only tier-to-tier traffic</text>
+
+  <rect class="service" x="55" y="145" width="170" height="55" rx="9"/>
+  <text class="label" x="140" y="169" text-anchor="middle">Internet Gateway</text>
+  <text class="small" x="140" y="188" text-anchor="middle">public entry only</text>
+  <rect class="service" x="275" y="145" width="205" height="55" rx="9"/>
+  <text class="label" x="377" y="169" text-anchor="middle">Public ALB</text>
+  <text class="small" x="377" y="188" text-anchor="middle">internet-facing HTTPS/HTTP</text>
+  <path class="flow" d="M225 172 H270"/>
+
+  <rect class="az" x="510" y="140" width="300" height="490" rx="12"/>
+  <text class="label" x="660" y="166" text-anchor="middle">Availability Zone A</text>
+  <rect class="az" x="830" y="140" width="300" height="490" rx="12"/>
+  <text class="label" x="980" y="166" text-anchor="middle">Availability Zone B</text>
+
+  <rect class="public" x="530" y="190" width="260" height="125" rx="10"/>
+  <text class="label" x="660" y="215" text-anchor="middle">Public Web subnet A</text>
+  <text class="small" x="660" y="235" text-anchor="middle">Next.js + Nginx Web EC2</text>
+  <rect class="service" x="565" y="250" width="190" height="48" rx="8"/>
+  <text class="label" x="660" y="280" text-anchor="middle">Web Tier instance</text>
+
+  <rect class="public" x="850" y="190" width="260" height="125" rx="10"/>
+  <text class="label" x="980" y="215" text-anchor="middle">Public Web subnet B</text>
+  <text class="small" x="980" y="235" text-anchor="middle">Web Tier across second AZ</text>
+  <rect class="service" x="885" y="250" width="190" height="48" rx="8"/>
+  <text class="label" x="980" y="280" text-anchor="middle">Web Tier instance</text>
+
+  <path class="flow" d="M480 172 H500 V274 H560"/>
+  <path class="flow" d="M480 172 H500 V274 H880"/>
+
+  <rect class="app" x="530" y="345" width="580" height="125" rx="10"/>
+  <text class="label" x="820" y="370" text-anchor="middle">Private App subnets A/B</text>
+  <rect class="service" x="555" y="390" width="195" height="55" rx="8"/>
+  <text class="label" x="652" y="414" text-anchor="middle">Internal ALB</text>
+  <text class="small" x="652" y="433" text-anchor="middle">reachable only from Web SG</text>
+  <rect class="service" x="790" y="390" width="140" height="55" rx="8"/>
+  <text class="label" x="860" y="422" text-anchor="middle">Node App EC2</text>
+  <rect class="service" x="950" y="390" width="140" height="55" rx="8"/>
+  <text class="label" x="1020" y="422" text-anchor="middle">Node App EC2</text>
+  <path class="flow" d="M660 298 V335 H650 V385"/>
+  <path class="flow" d="M750 418 H785"/>
+  <path class="flow" d="M750 418 H945"/>
+
+  <rect class="database" x="530" y="500" width="580" height="100" rx="10"/>
+  <text class="label" x="820" y="525" text-anchor="middle">Private Database subnets A/B · no public access</text>
+  <rect class="service" x="590" y="540" width="205" height="42" rx="8"/>
+  <text class="label" x="692" y="566" text-anchor="middle">Multi-AZ MySQL primary</text>
+  <rect class="service" x="845" y="540" width="205" height="42" rx="8"/>
+  <text class="label" x="947" y="566" text-anchor="middle">Read replica</text>
+  <path class="flow" d="M860 445 V480 H690 V535"/>
+  <path class="flow" d="M795 560 H840"/>
+
+  <text class="small" x="52" y="640">Flow: user → public ALB → Web/Nginx → internal ALB → private Node app → private MySQL.</text>
+</svg>

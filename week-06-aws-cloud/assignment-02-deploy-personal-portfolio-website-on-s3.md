@@ -16,7 +16,7 @@ The assignment asks students to fork and clone the DMI repository, work in `week
 
 ## Purpose
 
-This assignment practices hosting a static website using Amazon S3. The template and personalized site are available locally, but the AWS deployment is not complete. On December 28, 2026, CLI authentication was renewed for account `869017510024`; the account information API reported the account state as **ACTIVE**. However, an authenticated S3 bucket-list request returned `NotSignedUp: Your account is not signed up for the S3 service`. AWS signup subsequently reported a problem with the payment information and instructed the account owner to update the payment method before continuing. The user did not authorize paid or pay-as-you-go activation. The AWS billing plan and payment status therefore remain unresolved. The Free Tier dashboard's zero service offers in use does not establish that S3 hosting would be free or guarantee no charges. No S3 bucket, public-access setting, or website upload has been created.
+This assignment practices hosting a static website using Amazon S3. The template and personalized site are available locally, but the AWS deployment is not complete. On December 28, 2026, CLI authentication was renewed for the AWS account; the account information API reported the account state as **ACTIVE**. However, an authenticated S3 bucket-list request returned `NotSignedUp: Your account is not signed up for the S3 service`. AWS signup subsequently reported a problem with the payment information and instructed the account owner to update the payment method before continuing. The user did not authorize paid or pay-as-you-go activation. The AWS billing plan and payment status therefore remain unresolved. The Free Tier dashboard's zero service offers in use does not establish that S3 hosting would be free or guarantee no charges. No S3 bucket, public-access setting, or website upload has been created. A read-only check from the current local execution environment could not authenticate, so it did not recheck S3 status.
 
 ## Task 1 — Download the Website Template Locally
 
@@ -34,7 +34,7 @@ The personalized site includes `index.html`, `style.css`, and `error.html`. The 
 
 ### Evidence
 
-**Screenshot 1 — Template folder with `index.html` visible:** The template checkout was verified locally, and the personalized local homepage was rendered at 1440px wide.
+**Screenshot 1 — Personalized portfolio local preview:** The template checkout was verified locally, and the personalized local homepage was rendered at 1440px wide. This screenshot shows the website preview; it does not show the template folder or `index.html` in a file browser.
 
 ![Personalized portfolio preview](./screenshots/portfolio-local-preview.png)
 
@@ -189,7 +189,8 @@ When publishing, tag [Pravin Mishra](https://www.linkedin.com/in/pravin-mishra-a
 
 | Requirement | Status |
 |---|---|
-| Screenshot 1 — Local template folder and `index.html` | [Desktop preview screenshot captured](./screenshots/portfolio-local-preview.png) |
+| Screenshot 1 — Personalized local portfolio preview | [Desktop preview screenshot captured](./screenshots/portfolio-local-preview.png) |
+| Template folder showing `index.html` | Pending; no folder screenshot is included |
 | Personalized local portfolio preview | Verified in browser at `D:\DMI\hasti-portfolio-site\index.html`; not live |
 | Local mobile layout | [390px preview screenshot captured](./screenshots/portfolio-local-mobile-preview.png); no horizontal overflow observed |
 | Screenshot 2 — Created S3 bucket and region | Pending; no bucket created |
@@ -204,7 +205,7 @@ When publishing, tag [Pravin Mishra](https://www.linkedin.com/in/pravin-mishra-a
 ## Completion Checklist
 
 - [✅] Official portfolio template is present locally and `index.html` was verified
-- [✅] Screenshot 1 captured showing the local portfolio preview and `index.html`
+- [✅] Screenshot 1 captured showing the personalized local portfolio preview
 - [✅] Personalized local portfolio prepared with my profile details; original instructor template left unchanged
 - [✅] Local `error.html` created for website hosting
 - [✅] Did not confirm the paid-plan signup prompt; no upgrade was made

@@ -8,6 +8,10 @@ Part of the DevOps Micro Internship (DMI) Cohort 3 with Agentic AI
 
 This is the most important assignment of the course. You will deploy the Book Review App in a fully production-style three-tier architecture on AWS: a Next.js Web Tier behind Nginx and a public ALB, a private Node.js/Express App Tier behind an internal ALB, and a private Multi-AZ MySQL RDS database with a read replica. You are expected to design, deploy, isolate, debug, and document the result independently.
 
+## Current Status — December 28, 2026
+
+A proposed local architecture diagram and honest design notes are prepared. No AWS resources were created because the account has an unresolved payment/signup issue and paid activation was not authorized. The application source, deployment, endpoint, screenshots, and LinkedIn post remain pending. The diagram does not represent live infrastructure.
+
 ---
 
 # Task 1 — Architecture Diagram
@@ -20,7 +24,7 @@ Create an architecture diagram showing the custom VPC (10.0.0.0/16), the six sub
 
 #### Diagram image or link
 
-Add your diagram image or link here.
+![Proposed Book Review three-tier architecture (design only; not deployed)](./diagrams/assignment-06-book-review-three-tier-proposed.svg)
 
 ---
 
@@ -34,13 +38,13 @@ Record the AWS Region used and list every AWS service used across networking, co
 
 **Region:**
 
-Write your answer here.
+Proposed region: `ap-southeast-1` (Singapore), matching the region used for the Week 6 AWS preparation. No capstone resources were deployed.
 
 ---
 
 **Services:**
 
-Write your answer here.
+Planned services: Amazon VPC, subnets, Internet Gateway, route tables, security groups, EC2, public and internal Application Load Balancers, Amazon RDS for MySQL, and a MySQL read replica. This is a proposed list, not a record of services used in a live deployment.
 
 ---
 
@@ -54,9 +58,7 @@ Confirm the Book Review App loads through the public ALB DNS name.
 
 #### Public ALB DNS
 
-Paste your public ALB DNS name here:
-
-`Add your URL here`
+Not available; no public ALB was deployed.
 
 ---
 
@@ -70,37 +72,37 @@ Capture visual proof of every tier and load balancer.
 
 #### Web EC2
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### App EC2
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Public ALB
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### Internal ALB
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### RDS + Replica
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
 #### App UI proof
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -114,19 +116,19 @@ Summarize what worked in the final deployment, the issues encountered and how ea
 
 **What worked:**
 
-Write your answer here.
+The three-tier architecture was documented in a local design diagram. No cloud application was deployed or tested, so there is no live functionality to claim.
 
 ---
 
 **Issues + fixes:**
 
-Write your answer here.
+AWS signup reported a payment-information problem, and the account owner did not authorize paid-plan activation. The deployment was stopped before creating resources; no infrastructure fix or deployment test was performed.
 
 ---
 
 **Tools/sources used:**
 
-Write your answer here.
+The assignment specification, a locally prepared architecture diagram, and read-only AWS CLI account/service checks. No credentials or payment details are included in this submission.
 
 ---
 
@@ -140,15 +142,13 @@ Publish a LinkedIn post sharing the capstone deployment, including the public AL
 
 #### LinkedIn Post URL
 
-Paste your LinkedIn post URL here:
-
-`Add your URL here`
+Not published; deployment and proof screenshot are pending.
 
 ---
 
 #### Screenshot of LinkedIn post
 
-Add your screenshot here.
+Pending: no AWS deployment was performed, so deployment evidence is not available.
 
 ---
 
@@ -161,14 +161,14 @@ Add your screenshot here.
 
 # Completion Checklist
 
-- [ ] Task 1: Architecture diagram completed
-- [ ] Task 2: AWS Region and services documented
+- [✅] Task 1: Proposed architecture diagram prepared (design only; deployment remains pending)
+- [✅] Task 2: Proposed AWS Region and planned services documented (no resources deployed)
 - [ ] Task 3: Public ALB DNS confirmed working
 - [ ] Task 4: All six evidence screenshots captured (Web Tier, App Tier, both ALBs, RDS + replica, app UI)
-- [ ] Task 5: Deployment summary completed (what worked, issues/fixes, tools/sources)
+- [✅] Task 5: Status summary completed honestly (no deployment or infrastructure fixes claimed)
 - [ ] LinkedIn post published and URL submitted
 - [ ] App Tier and Database Tier confirmed not publicly accessible
-- [ ] No sensitive data exposed
+- [✅] No sensitive data exposed
 
 ---
 
